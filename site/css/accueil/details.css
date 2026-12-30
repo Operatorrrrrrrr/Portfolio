@@ -1,0 +1,105 @@
+/* Sections qui s'ouvrent avec « En savoir plus » et « Accéder aux projets » */
+
+.detail-section {
+    background: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.98));
+    min-height: 70vh;
+    position: relative;
+    padding: 12vh 8vw 20vh;
+    scroll-margin-top: 12vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: slideIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.detail-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.18));
+}
+
+.detail-section > *:not(.btn-fermer) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Classe "hidden" : animation de fermeture. Attribut hidden : section masquée. */
+.detail-section.hidden {
+    animation: slideOut 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+#detail-projets {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 12vh 8vw 8vh;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(40px) scaleY(0.95); }
+    to   { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes slideOut {
+    from { opacity: 1; transform: translateY(0) scaleY(1); }
+    to   { opacity: 0; transform: translateY(-40px) scaleY(0.95); }
+}
+
+.header-projets {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 2rem 0;
+    width: 100%;
+    max-width: var(--max-largeur-texte);
+}
+
+.conteneur-bouton-fermer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 4rem 0 2rem;
+    margin-top: auto;
+}
+
+@media (max-width: 45rem) {
+    /* Sections détail moins hautes */
+    .detail-section { min-height: 70vh; }
+
+    /* Forcer la visibilité des animations reveal dans les sections détail */
+    .detail-section:not(.hidden) .reveal,
+    .detail-section:not(.hidden) .reveal p,
+    .detail-section:not(.hidden) .reveal h2 {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+    }
+
+    .conteneur-bouton-fermer { padding: 2rem 0 1.5rem; }
+}
+
+/* Le texte ne passe plus sous le menu. */
+@media (max-width: 64rem) {
+    #detail-apropos .contenu-section3 { max-width: min(47.5rem, calc(100vw - 10rem)); }
+}
+
+@media (max-width: 45rem) {
+    #detail-apropos .contenu-section3 { max-width: var(--max-largeur-texte); }
+}
+
+@media (max-width: 25.5rem) {
+    #detail-apropos .contenu-section3,
+    #detail-projets .header-projets { padding-right: 1.5rem; }
+}
+
+/* Écrans très courts : garde de la place pour le bouton « Fermer ». */
+@media (max-height: 36rem) {
+    #detail-apropos { padding-bottom: 11rem; }
+}

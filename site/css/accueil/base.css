@@ -1,0 +1,68 @@
+/* Couleurs, tailles et fond de page. Modifier :root pour changer le thème. */
+
+:root {
+    --couleur-fond       : #000000;
+    --texte-mute         : rgba(255, 255, 255, 0.85);
+    --nav-fond           : rgba(255, 255, 255, 0.06);
+    --nav-fond-survol    : rgba(255, 255, 255, 0.14);
+    --rayon-nav          : 999px;
+    --padding-section    : 12vh 8vw;
+    --max-largeur-texte  : clamp(20rem, 90%, 47.5rem);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    background: var(--couleur-fond);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Overlay léger par-dessus les fonds */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.18));
+}
+
+.titre-filigrane {
+    position: fixed;
+    left: 6vw;
+    top: 40vh;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.8;
+    color: rgba(255, 255, 255, 0.06);
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.contenu {
+    position: relative;
+    z-index: 20;
+}
+
+@media (max-width: 64rem) {
+    :root { --padding-section: 11vh 6vw; }
+}
+
+@media (max-width: 45rem) {
+    :root { --padding-section: 10vh 5vw; }
+
+    /* Cache le titre filigrane (trop grand) */
+    .titre-filigrane { display: none; }
+}

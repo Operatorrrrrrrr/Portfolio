@@ -1,0 +1,87 @@
+/* Jeu Snake */
+
+#snake-game {
+    margin-top: 0.5rem;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#jeu {
+    display: grid;
+    grid-template-columns: repeat(20, 13px);
+    grid-template-rows: repeat(20, 13px);
+    gap: 0;
+    background-color: #000;
+    border: 2px solid #27ae60;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.case        { width: 13px; height: 13px; background: transparent; }
+.serpent     { background: #f39c12; border-radius: 2px; }
+.teteSerpent { background: rgb(245, 245, 2); border-radius: 2px; }
+.nourriture  { background: #7affc6; border-radius: 50%; }
+
+#lancerJeu {
+    padding: 0.6rem 1.5rem;
+    background-color: #1b7f43; /* contraste 5:1 avec le texte blanc */
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#lancerJeu:hover {
+    transform: scale(1.05);
+    background-color: #17703a;
+}
+
+#score {
+    color: #27ae60;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Contrôles tactiles (caché par défaut mais je les garde sur mobile) */
+.snake-controls {
+    margin-top: 0.5rem;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.snake-controls-row { display: flex; gap: 0.6rem; }
+
+.snake-control {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--texte-mute);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 45rem) {
+    #jeu {
+        grid-template-columns: repeat(20, 10px);
+        grid-template-rows: repeat(20, 10px);
+    }
+
+    .case { width: 10px; height: 10px; }
+
+    .snake-controls { display: flex; }
+}

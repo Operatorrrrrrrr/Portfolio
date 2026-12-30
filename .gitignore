@@ -1,0 +1,17 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Secrets et brouillons : ne jamais publier
+.env*
+*.pem
+*.key
+brouillons/
+
+# Outils locaux
+node_modules/

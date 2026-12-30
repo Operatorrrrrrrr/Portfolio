@@ -1,0 +1,83 @@
+/* Couleurs, police et en-tête de la page projets */
+
+/* Police hébergée ici : aucune requête vers Google. Licence : polices/LICENCE-Mulish.txt */
+@font-face {
+    font-family: 'Mulish';
+    src: url('../../polices/mulish-latin.woff2') format('woff2');
+    font-weight: 200 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --fond: #0a0a0a;
+    --carte-fond: rgba(255, 255, 255, 0.05);
+    --accent: #27ae60;
+    --accent-bouton: #1b7f43; /* vert foncé : texte blanc lisible (contraste 5:1) */
+    --texte: #ffffff;
+    --texte-mute: rgba(255, 255, 255, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: 'Mulish', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.arriere-plan {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top right, #1a1a1a, #000);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.nav-retour {
+    padding: 2rem;
+}
+
+.btn-retour {
+    color: var(--texte-mute);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.btn-retour:hover {
+    color: var(--accent);
+}
+
+.header-projets {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.header-projets h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@media (max-width: 768px) {
+    .container { padding: 2rem 1rem; }
+    .header-projets h1 { font-size: 2.2rem; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 1.5rem 0.5rem; }
+}

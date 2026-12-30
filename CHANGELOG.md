@@ -1,0 +1,24 @@
+# Journal des modifications
+
+## À venir (branche `ameliorations`)
+
+Le visuel est conservé. Seuls changements visibles : téléphone retiré, chevauchements corrigés
+sur petits écrans, contour de focus au clavier, vert des boutons plus foncé.
+
+### Sécurité et vie privée
+- Téléphone retiré de la page et du CV.
+- CSP stricte, Trusted Types et politique de référent. Plus de `innerHTML`.
+- Police hébergée sur le site : plus aucune requête vers Google.
+- Actions GitHub épinglées par SHA, permissions minimales, Dependabot.
+- Seul le dossier `site/` est publié. Fichiers `.DS_Store` supprimés.
+
+### Corrigé
+- Textes invisibles sur les écrans courts, par exemple un téléphone à l'horizontale.
+- Menu et boutons qui recouvraient le texte sur mobile.
+- Projets, carrousel et fenêtres inutilisables au clavier.
+- Snake : deux touches rapides faisaient perdre, la nourriture pouvait apparaître sur le serpent.
+
+### Amélioré
+- Images allégées de 3,2 Mo à 0,9 Mo, avec des versions pour mobile.
+- CSS et JavaScript rangés par module, projets regroupés dans `site/data/projets.js`.
+- Titre, description, aperçu de partage, favicon, sitemap et page 404.

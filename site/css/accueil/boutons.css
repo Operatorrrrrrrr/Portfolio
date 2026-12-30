@@ -1,0 +1,80 @@
+/* Boutons flottants des sections */
+
+[class*="btn-"] {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9375rem 1.75rem;
+    border-radius: var(--rayon-nav);
+    background: var(--nav-fond);
+    color: var(--texte-mute);
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    backdrop-filter: blur(4px);
+    z-index: 5;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, opacity 0.6s ease;
+}
+
+[class*="btn-"]:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.18);
+    outline-offset: 0.1875rem;
+}
+
+/* Hover des boutons de section (restent centrés via translateX) */
+.btn-projets:hover,     .btn-projets:focus,
+.btn-apropos:hover,     .btn-apropos:focus,
+.btn-telecharger:hover, .btn-telecharger:focus,
+.btn-fermer:hover,      .btn-fermer:focus {
+    transform: translateX(-50%) translateY(-0.25rem);
+    background: var(--nav-fond-survol);
+    color: #fff;
+    box-shadow: 0 0.375rem 1.25rem rgba(0, 0, 0, 0.3);
+}
+
+/* Positions et états initiaux */
+.btn-projets     { bottom: 15vh; left: 50%; transform: translateX(-50%); opacity: 0; }
+.btn-apropos     { bottom: 30vh; left: 64%; transform: translateX(-50%); opacity: 0; }
+.btn-telecharger { bottom: 16vh; left: 65%; transform: translateX(-50%); opacity: 0; }
+.btn-fermer      { bottom:  5vh; left: 50%; transform: translateX(-50%); }
+
+/* Le JS ajoute "visible" pour révéler les boutons flottants */
+.btn-projets.visible,
+.btn-apropos.visible,
+.btn-telecharger.visible {
+    opacity: 1;
+}
+
+.lien-tous-projets {
+    display: inline-block;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: var(--nav-fond);
+    color: var(--texte-mute);
+    text-decoration: none;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    transition: background 0.3s, transform 0.3s;
+}
+
+.lien-tous-projets:hover {
+    background: var(--nav-fond-survol);
+    color: #fff;
+    transform: translateY(-0.15rem);
+}
+
+@media (max-width: 45rem) {
+    /* Boutons flottants : centrés et compacts */
+    .btn-projets     { left: 50%; bottom: 15vh; padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+    .btn-apropos     { left: 50%; bottom: 25vh; padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+    .btn-telecharger { left: 50%; bottom: 15vh; padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+    .btn-fermer      {            bottom:  6vh; padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+}
