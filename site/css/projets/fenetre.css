@@ -101,7 +101,7 @@
 
 .btn-action {
     display: block;
-    background: var(--accent);
+    background: var(--accent-bouton);
     color: white;
     padding: 16px 25px;
     border-radius: 8px;

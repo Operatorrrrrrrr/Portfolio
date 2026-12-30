@@ -18,3 +18,24 @@
     color: rgba(255, 255, 255, 0.5);
     text-align: center;
 }
+
+/* Contour bien visible au clavier. !important : il doit l'emporter sur
+   les contours discrets définis pour la souris. */
+:focus-visible {
+    outline: 3px solid #fff !important;
+    outline-offset: 3px !important;
+}
+
+/* Conteneurs qui reçoivent le focus par script : pas de contour. */
+[tabindex="-1"]:focus-visible { outline: none !important; }
+
+/* Visiteurs qui ont demandé moins d'animations dans leur système */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}

@@ -156,3 +156,37 @@
     #accueil::before        { background-image: url('../../images/fond-accueil-mobile.webp'); }
     .groupe-apropos-projets { background-image: url('../../images/fond-projets-mobile.webp'); }
 }
+
+/* Petits téléphones : le texte et les contacts ne passent plus sous le menu. */
+@media (max-width: 23.4rem) {
+    #accueil .contenu-section1,
+    #apropos .contenu-section3 { padding-right: 2rem; }
+
+    #contact .contenu-section p {
+        width: calc(100vw - 6.5rem);
+        padding-inline: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* « En savoir plus » ne recouvre plus le texte d'à propos : le texte remonte
+   d'autant plus que l'écran est court. */
+@media (max-width: 45rem) {
+    #apropos .contenu-section3 { margin-bottom: max(-8vh, calc(27rem - 53vh)); }
+}
+
+@media (min-width: 45.01rem) and (max-width: 56rem) {
+    #apropos .contenu-section3 { margin-bottom: 1rem; }
+}
+
+@media (min-width: 45.01rem) and (max-height: 30rem) {
+    #apropos .contenu-section3 { margin-bottom: 50vh; }
+}
+
+/* Sans JavaScript, tout le contenu reste visible. */
+@media (scripting: none) {
+    .reveal, .reveal p, .reveal h2,
+    .btn-telecharger { opacity: 1; transform: none; }
+    .btn-apropos, .btn-projets, .btn-fermer { display: none; }
+    .detail-section[hidden] { display: flex !important; }
+}

@@ -84,3 +84,22 @@
 
     .conteneur-bouton-fermer { padding: 2rem 0 1.5rem; }
 }
+
+/* Le texte ne passe plus sous le menu. */
+@media (max-width: 64rem) {
+    #detail-apropos .contenu-section3 { max-width: min(47.5rem, calc(100vw - 10rem)); }
+}
+
+@media (max-width: 45rem) {
+    #detail-apropos .contenu-section3 { max-width: var(--max-largeur-texte); }
+}
+
+@media (max-width: 25.5rem) {
+    #detail-apropos .contenu-section3,
+    #detail-projets .header-projets { padding-right: 1.5rem; }
+}
+
+/* Écrans très courts : garde de la place pour le bouton « Fermer ». */
+@media (max-height: 36rem) {
+    #detail-apropos { padding-bottom: 11rem; }
+}

@@ -28,7 +28,7 @@
 
 #lancerJeu {
     padding: 0.6rem 1.5rem;
-    background-color: #27ae60;
+    background-color: #1b7f43; /* contraste 5:1 avec le texte blanc */
     color: #fff;
     font-size: 0.875rem;
     font-weight: bold;
@@ -41,7 +41,7 @@
 
 #lancerJeu:hover {
     transform: scale(1.05);
-    background-color: #2ecc71;
+    background-color: #17703a;
 }
 
 #score {
