@@ -47,7 +47,8 @@ export function initCarrousel() {
                 const dansLeJeu = evenement.target.closest('#snake-game');
                 if (!dansLeJeu) agrandissement.fermer();
             } else if (carte.dataset.carouselPos === 'active') {
-                agrandissement.ouvrir(carte);
+                // detail vaut 0 quand le clic vient du clavier.
+                agrandissement.ouvrir(carte, evenement.detail === 0);
             } else {
                 allerA(i);
             }
@@ -78,13 +79,15 @@ function creerAgrandissement() {
     document.body.append(fond);
 
     let carteOuverte = null;
+    let ouverteAuClavier = false;
     let repere = null; // marque la place de la carte dans le carrousel
 
     const bouton = carte => carte.querySelector('.carte-bouton');
 
-    function ouvrir(carte) {
+    function ouvrir(carte, auClavier) {
         if (carteOuverte) return;
         carteOuverte = carte;
+        ouverteAuClavier = auClavier;
 
         // La carte est déplacée dans <body> pour sortir de la perspective 3D.
         repere = document.createComment('place de la carte');
@@ -95,7 +98,8 @@ function creerAgrandissement() {
         carte.setAttribute('aria-modal', 'true');
         bouton(carte).setAttribute('aria-expanded', 'true');
         arrierePlan.forEach(element => { element.inert = true; });
-        bouton(carte).focus({ preventScroll: true });
+        carte.tabIndex = -1;
+        carte.focus({ preventScroll: true });
 
         fond.classList.add('open');
         requestAnimationFrame(() => requestAnimationFrame(() => fond.classList.add('visible')));
@@ -110,11 +114,13 @@ function creerAgrandissement() {
         carte.classList.remove('expanded');
         carte.removeAttribute('role');
         carte.removeAttribute('aria-modal');
+        carte.removeAttribute('tabindex');
         bouton(carte).setAttribute('aria-expanded', 'false');
         arrierePlan.forEach(element => { element.inert = false; });
         repere.replaceWith(carte);
         repere = null;
-        bouton(carte).focus({ preventScroll: true });
+        // À la souris, rendre le focus afficherait un contour inutile.
+        if (ouverteAuClavier) bouton(carte).focus({ preventScroll: true });
 
         fond.classList.remove('visible');
         document.removeEventListener('keydown', fermerAvecEchap);

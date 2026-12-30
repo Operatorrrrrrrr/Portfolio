@@ -2,8 +2,27 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <!-- Règles de sécurité : tout est interdit sauf les fichiers du site. À garder en haut du <head>. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mes Projets - Portfolio</title>
+  <title>Mes projets | Victor Daucourt</title>
+  <meta name="description" content="Les projets de Victor Daucourt : virtualisation, réseau Cisco, base de données, Windows et Linux, chatbot Python et développement web.">
+  <link rel="canonical" href="https://operatorrrrrrrr.github.io/Portfolio/projets/projet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Mes projets | Victor Daucourt">
+  <meta property="og:description" content="Les projets de Victor Daucourt : virtualisation, réseau Cisco, base de données, Windows et Linux, chatbot Python et développement web.">
+  <meta property="og:url" content="https://operatorrrrrrrr.github.io/Portfolio/projets/projet.html">
+  <meta property="og:image" content="https://operatorrrrrrrr.github.io/Portfolio/images/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Page d'accueil du portfolio de Victor Daucourt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="../polices/mulish-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/projets/base.css">
   <link rel="stylesheet" href="../css/projets/cartes.css">
@@ -30,7 +49,7 @@
   </main>
 
   <dialog id="project-modal" class="modal" aria-labelledby="modal-titre">
-    <div class="modal-content">
+    <div class="modal-content" tabindex="-1" autofocus>
       <button type="button" class="close-modal" aria-label="Fermer">&times;</button>
       <div id="modal-body"></div>
     </div>

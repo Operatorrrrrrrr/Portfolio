@@ -1,18 +1,35 @@
 // Ajoute la classe "visible" aux éléments quand leur section entre dans l'écran.
 
 function basculerSelonVisibilite(section, element, options) {
-    if (!section || !element) return;
+    if (!section || !element) return null;
 
-    new IntersectionObserver(entrees => {
+    const observateur = new IntersectionObserver(entrees => {
         entrees.forEach(entree => element.classList.toggle('visible', entree.isIntersecting));
-    }, options).observe(section);
+    }, options);
+    observateur.observe(section);
+    return observateur;
+}
+
+// Textes : ils apparaissent en glissant vers le haut.
+// Sur un écran court (téléphone à l'horizontale), une marge fixe de 200 px
+// couvrirait tout l'écran et le texte ne s'afficherait jamais.
+function initTextes() {
+    const ecranCourt = window.matchMedia('(max-height: 700px)');
+    let observateurs = [];
+
+    function observer() {
+        const marge = ecranCourt.matches ? '-15%' : '-200px';
+        observateurs.forEach(observateur => observateur.disconnect());
+        observateurs = Array.from(document.querySelectorAll('.reveal'), bloc =>
+            basculerSelonVisibilite(bloc, bloc, { threshold: 0.2, rootMargin: `${marge} 0px ${marge} 0px` }));
+    }
+
+    ecranCourt.addEventListener('change', observer);
+    observer();
 }
 
 export function initApparitions() {
-    // Textes : ils apparaissent en glissant vers le haut.
-    document.querySelectorAll('.reveal').forEach(bloc => {
-        basculerSelonVisibilite(bloc, bloc, { threshold: 0.2, rootMargin: '-200px 0px -200px 0px' });
-    });
+    initTextes();
 
     // Boutons flottants : chacun suit la visibilité de sa section.
     const apropos = document.getElementById('apropos');
