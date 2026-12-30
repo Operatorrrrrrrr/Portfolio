@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=6">
-
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/accueil/base.css">
+  <link rel="stylesheet" href="css/accueil/navigation.css">
+  <link rel="stylesheet" href="css/accueil/sections.css">
+  <link rel="stylesheet" href="css/accueil/boutons.css">
+  <link rel="stylesheet" href="css/accueil/details.css">
+  <link rel="stylesheet" href="css/accueil/carrousel.css">
+  <link rel="stylesheet" href="css/accueil/snake.css">
+  <script type="module" src="js/accueil.js"></script>
 </head>
 <body>
-  <div class="arriere-plan" aria-hidden="true">
-    <div class="calque-fond calque-a"></div>
-    <div class="calque-fond calque-b"></div>
-  </div>
   <div class="overlay" aria-hidden="true"></div>
   <header class="titre-filigrane">Mon Portfolio</header>
   <nav class="nav-droite" aria-label="Navigation">
@@ -31,16 +34,15 @@
       <section id="apropos" class="section-pleine">
         <div class="contenu-section3 reveal">
           <h2 class="h2-apropos">À propos</h2>
-      
           <div class="conteneur-flex-apropos">
-        <p class="presentation-acceuil">Je m'appelle Victor Daucourt.<br>Étudiant en première année de bachelor Cybersécurité et I.A</p>
-        <p class="presentation-acceuil">Passionné d'informatique depuis mon jeune âge,<br>aujourd'hui par le monde de la programmation.</p>
-         </div>
+            <p class="presentation-acceuil">Je m'appelle Victor Daucourt.<br>Étudiant en première année de bachelor Cybersécurité et I.A</p>
+            <p class="presentation-acceuil">Passionné d'informatique depuis mon jeune âge,<br>aujourd'hui par le monde de la programmation.</p>
+          </div>
         </div>
-        <button type="button" class="btn-apropos" data-toggle="detail-apropos">En savoir plus</button>
+        <button type="button" class="btn-apropos" data-toggle="detail-apropos" aria-expanded="false" aria-controls="detail-apropos">En savoir plus</button>
         <a href="CV.pdf" download class="btn-telecharger">Mon CV</a>
       </section>
-      <section id="detail-apropos" class="section-pleine detail-section" style="display: none;">
+      <section id="detail-apropos" class="section-pleine detail-section" data-parent="apropos" aria-label="En savoir plus sur moi" tabindex="-1" hidden>
         <div class="contenu-section3 reveal">
           <h2>Ce qui n’était qu’un jeu est devenu une passion.</h2><br><br>
           <p class="nanum-pen-script-regular">Né dans l'ère numérique, je développe mes compétences en informatique avec passion. Mon objectif : <span class="souligne">me spécialiser en cybersécurité</span> et contribuer à un monde digital plus sûr.</p><br>
@@ -53,85 +55,77 @@
           <h2 class="h2-apropos">Projets</h2>
           <p class="presentation-acceuil">Quelques projets sélectionnés.</p>
         </div>
-        <button type="button" class="btn-projets" data-toggle="detail-projets">Accéder aux projets</button>
+        <button type="button" class="btn-projets" data-toggle="detail-projets" aria-expanded="false" aria-controls="detail-projets">Accéder aux projets</button>
       </section>
-      <section id="detail-projets" class="section-pleine detail-section" style="display: none;">
-  <!-- Header (OK) -->
-  <div class="contenu-section3 reveal">
-    <div class="header-projets">
-      <h2>Mes Projets</h2>
-      <a href="projets/projet.html" class="lien-tous-projets">
-        Voir toutes mes créations informatiques
-      </a>
-    </div>
-  </div>
-
-  <div class="conteneur-carousel">
-    <div class="carousel-projets">
-      <div class="carousel-track">  <!-- ← CETTE DIV MANQUAIT ! -->
-        <article class="carte-projet" data-carousel-pos="prev">
-          <h3>Snake.</h3>
-          <p>Un mini jeu des plus simples pour l'apprentissage de la logique mathématique et de la programmation dynamique. Cela illustre la gestion des structures de données en temps réel.</p><br><br>
-          <div id="snake-game">
-            <button id="lancerJeu">Jouer</button>
-            <div id="jeu"></div>
-            <div id="score">Score : 0</div>
-            <div class="snake-controls">
-              <button class="snake-control" data-dir="up">▲</button>
-              <div class="snake-controls-row">
-                <button class="snake-control" data-dir="left">◀</button>
-                <button class="snake-control" data-dir="down">▼</button>
-                <button class="snake-control" data-dir="right">▶</button>
-              </div>
-              
-            </div>
-            <p>Faites 3 points pour voir tous mes projets.</p>
-            
+      <section id="detail-projets" class="section-pleine detail-section" data-parent="projets" aria-label="Mes projets" tabindex="-1" hidden>
+        <div class="contenu-section3 reveal">
+          <div class="header-projets">
+            <h2>Mes Projets</h2>
+            <a href="projets/projet.html" class="lien-tous-projets">Voir toutes mes créations informatiques</a>
           </div>
-        </article>
+        </div>
 
-        <article class="carte-projet" data-carousel-pos="active">
-          <h3>Base de donnée relationnelle.</h3>
-          <p>Conception d'une base de données optimisée : de l'analyse des besoins métier à la modélisation d'un schéma relationnel garantissant l'intégrité et la performance des données, l'actif le plus précieux d'une entreprise. La structuration est le socle de tout service informatique.</p><br>
-          <div class="image-projet"><img src="images/carte-base-de-donnees.webp" width="1066" height="800" loading="lazy" alt="Base de donnée relationnelle"></div>
-        </article>
+        <!-- Le carrousel est prévu pour trois cartes : une au centre, une de chaque côté. -->
+        <div class="conteneur-carousel">
+          <div class="carousel-projets">
+            <div class="carousel-track">
+              <article class="carte-projet" data-carousel-pos="prev" aria-labelledby="carte-snake">
+                <h3><button type="button" class="carte-bouton" id="carte-snake" aria-expanded="false">Snake.</button></h3>
+                <p>Un mini jeu des plus simples pour l'apprentissage de la logique mathématique et de la programmation dynamique. Cela illustre la gestion des structures de données en temps réel.</p><br><br>
+                <div id="snake-game">
+                  <button type="button" id="lancerJeu">Jouer</button>
+                  <div id="jeu" role="img" aria-label="Plateau du jeu Snake"></div>
+                  <div id="score" role="status">Score : 0</div>
+                  <div class="snake-controls">
+                    <button type="button" class="snake-control" data-dir="up" aria-label="Haut">▲</button>
+                    <div class="snake-controls-row">
+                      <button type="button" class="snake-control" data-dir="left" aria-label="Gauche">◀</button>
+                      <button type="button" class="snake-control" data-dir="down" aria-label="Bas">▼</button>
+                      <button type="button" class="snake-control" data-dir="right" aria-label="Droite">▶</button>
+                    </div>
+                  </div>
+                  <p>Faites 3 points pour voir tous mes projets.</p>
+                </div>
+              </article>
 
-        <article class="carte-projet" data-carousel-pos="next">
-          <h3>La virtualisation de serveurs.</h3>
-          <p>Cela transforme l'infrastructure en un outil agile. Je peux déployer un nouvel environnement de travail en quelques minutes au lieu de plusieurs jours. C'est la garantie d'une infrastructure qui ne s'arrête jamais.</p><br><br>
-          <div class="image-projet image-projet-clair"><img src="images/carte-virtualisation.webp" width="1280" height="800" loading="lazy" alt="La virtualisation"></div>
-          <br><p> Cela réduit drastiquement les coûts d'acquisition, de maintenance et de consommation</p>
-        </article>
-      </div>  <!-- Fin carousel-track -->
-      
-      <div class="carousel-dots" aria-label="Navigation du carousel">
-        <button class="carousel-dot" data-index="0" aria-label="Carte 1"></button>
-        <button class="carousel-dot" data-index="1" aria-label="Carte 2"></button>
-        <button class="carousel-dot" data-index="2" aria-label="Carte 3"></button>
-      </div>
-    </div>
-  </div>
+              <article class="carte-projet" data-carousel-pos="active" aria-labelledby="carte-bdd">
+                <h3><button type="button" class="carte-bouton" id="carte-bdd" aria-expanded="false">Base de donnée relationnelle.</button></h3>
+                <p>Conception d'une base de données optimisée : de l'analyse des besoins métier à la modélisation d'un schéma relationnel garantissant l'intégrité et la performance des données, l'actif le plus précieux d'une entreprise. La structuration est le socle de tout service informatique.</p><br>
+                <div class="image-projet"><img src="images/carte-base-de-donnees.webp" width="1066" height="800" loading="lazy" alt="Schéma de tables reliées dans une base de données"></div>
+              </article>
 
-  <!-- Bouton fermer (OK) -->
-  <div class="conteneur-bouton-fermer">
-    <button type="button" class="btn-fermer" data-toggle="detail-projets">Fermer</button>
-  </div>
-</section>
+              <article class="carte-projet" data-carousel-pos="next" aria-labelledby="carte-virtualisation">
+                <h3><button type="button" class="carte-bouton" id="carte-virtualisation" aria-expanded="false">La virtualisation de serveurs.</button></h3>
+                <p>Cela transforme l'infrastructure en un outil agile. Je peux déployer un nouvel environnement de travail en quelques minutes au lieu de plusieurs jours. C'est la garantie d'une infrastructure qui ne s'arrête jamais.</p><br><br>
+                <div class="image-projet image-projet-clair"><img src="images/carte-virtualisation.webp" width="1280" height="800" loading="lazy" alt="Bureau d'une machine virtuelle Red Hat Enterprise Linux 9"></div>
+                <br><p> Cela réduit drastiquement les coûts d'acquisition, de maintenance et de consommation</p>
+              </article>
+            </div>
 
+            <div class="carousel-dots" role="group" aria-label="Choisir un projet">
+              <button type="button" class="carousel-dot" aria-label="Snake"></button>
+              <button type="button" class="carousel-dot" aria-label="Base de données relationnelle"></button>
+              <button type="button" class="carousel-dot" aria-label="Virtualisation de serveurs"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="conteneur-bouton-fermer">
+          <button type="button" class="btn-fermer" data-toggle="detail-projets">Fermer</button>
+        </div>
+      </section>
     </div>
     <section id="contact" class="section-pleine">
       <div class="contenu-section reveal">
         <h2>Contact</h2>
         <p>v.daucourt@ecole-ipssi.net</p>
-        <p>Github : <a href="https://github.com/Operatorrrrrrrr" target="_blank" rel="noopener">github.com/Operatorrrrrrrr</a></p>
-        <p>LinkedIn : <a href="https://www.linkedin.com/in/victor-daucourt-22bb213ab/" target="_blank" rel="noopener">linkedin.com/in/victor-daucourt</a></p>
+        <p>Github : <a href="https://github.com/Operatorrrrrrrr" target="_blank" rel="noopener noreferrer">github.com/Operatorrrrrrrr</a></p>
+        <p>LinkedIn : <a href="https://www.linkedin.com/in/victor-daucourt-22bb213ab/" target="_blank" rel="noopener noreferrer">linkedin.com/in/victor-daucourt</a></p>
       </div>
     </section>
   </main>
-  <script src="script.js?v=6"></script>
-  <script src="snake.js"></script>
+  <footer class="foot-infos">
+    <p>&copy; 2026 Victor Daucourt. Tous droits réservés.</p>
+  </footer>
 </body>
-<footer class="foot-infos">
-  <p>&copy; 2026 Victor Daucourt. Tous droits réservés.</p>
-</footer>
 </html>

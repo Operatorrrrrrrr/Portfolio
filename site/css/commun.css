@@ -1,0 +1,20 @@
+/* Règles partagées par toutes les pages */
+
+[hidden] { display: none !important; }
+
+/* Titre de carte cliquable au clavier, sans l'apparence d'un bouton */
+.carte-bouton {
+    all: unset;
+    display: block;
+    width: 100%;
+    cursor: inherit;
+}
+
+/* Pied de page */
+.foot-infos {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
