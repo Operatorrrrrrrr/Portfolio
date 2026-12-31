@@ -24,6 +24,7 @@ Seul le dossier `site/` est publié.
 | `site/index.html` | Accueil, à propos, carrousel, contact |
 | `site/projets/projet.html` | Page « Mes Réalisations » |
 | `site/data/projets.js` | **Tous les projets de cette page** |
+| `site/data/competences.js` | **Toutes les compétences de cette page** |
 | `site/css/commun.css` | Règles communes : focus, animations réduites, pied de page |
 | `site/css/accueil/`, `site/css/projets/` | Un fichier par partie de la page |
 | `site/js/accueil.js`, `site/js/projets.js` | Points d'entrée de chaque page |
@@ -31,6 +32,8 @@ Seul le dossier `site/` est publié.
 | `.github/workflows/static.yml` | Mise en ligne |
 
 ## Modifications courantes
+
+**Ajouter une compétence.** Ouvrir `site/data/competences.js` et écrire son nom dans la liste du bon domaine.
 
 **Ajouter un projet.** Ouvrir `site/data/projets.js`, copier un bloc `{ ... }` et changer les textes.
 Ranger l'image dans `site/images/` (1024 x 775, WebP). La carte et la fenêtre se créent seules.
