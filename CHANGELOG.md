@@ -1,6 +1,15 @@
 # Journal des modifications
 
-## À venir (branche `ameliorations`)
+## À venir (branche `defilement-et-competences`)
+
+### Ajouté
+- Compétences du profil LinkedIn sur la page « Mes Réalisations », à modifier dans `site/data/competences.js`.
+
+### Corrigé
+- Accueil : les textes apparaissent de nouveau au même moment du défilement que sur le site d'origine.
+  La version du 30 décembre avait changé ce réglage sur les écrans de moins de 700 px de haut.
+
+## 30 décembre 2026
 
 Le visuel est conservé. Seuls changements visibles : téléphone retiré, chevauchements corrigés
 sur petits écrans, contour de focus au clavier, vert des boutons plus foncé.

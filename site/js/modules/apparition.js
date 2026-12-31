@@ -10,21 +10,22 @@ function basculerSelonVisibilite(section, element, options) {
     return observateur;
 }
 
-// Textes : ils apparaissent en glissant vers le haut.
-// Sur un écran court (téléphone à l'horizontale), une marge fixe de 200 px
-// couvrirait tout l'écran et le texte ne s'afficherait jamais.
+// Textes : ils apparaissent en glissant vers le haut, au centre de l'écran.
+// Réglage d'origine (200 px), à garder : c'est lui qui donne le rythme du défilement.
+// Seule exception, un écran très court (téléphone à l'horizontale) : 200 px en haut
+// et en bas le couvriraient presque et des textes ne s'afficheraient jamais.
 function initTextes() {
-    const ecranCourt = window.matchMedia('(max-height: 700px)');
+    const ecranTresCourt = window.matchMedia('(max-height: 500px), (max-height: 610px) and (orientation: landscape)');
     let observateurs = [];
 
     function observer() {
-        const marge = ecranCourt.matches ? '-15%' : '-200px';
+        const marge = ecranTresCourt.matches ? '-15%' : '-200px';
         observateurs.forEach(observateur => observateur.disconnect());
         observateurs = Array.from(document.querySelectorAll('.reveal'), bloc =>
             basculerSelonVisibilite(bloc, bloc, { threshold: 0.2, rootMargin: `${marge} 0px ${marge} 0px` }));
     }
 
-    ecranCourt.addEventListener('change', observer);
+    ecranTresCourt.addEventListener('change', observer);
     observer();
 }
 

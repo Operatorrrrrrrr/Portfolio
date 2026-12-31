@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../css/projets/base.css">
   <link rel="stylesheet" href="../css/projets/cartes.css">
   <link rel="stylesheet" href="../css/projets/fenetre.css">
+  <link rel="stylesheet" href="../css/projets/competences.css">
   <script type="module" src="../js/projets.js"></script>
 </head>
 <body>
@@ -45,7 +46,13 @@
 
     <!-- Les cartes sont créées à partir de data/projets.js -->
     <section class="grille-projets" aria-label="Liste des projets"></section>
-    <noscript><p class="message-sans-js">Activez JavaScript pour afficher les projets, ou consultez <a href="https://github.com/Operatorrrrrrrr">mon profil GitHub</a>.</p></noscript>
+    <noscript><p class="message-sans-js">Activez JavaScript pour afficher les projets et les compétences, ou consultez <a href="https://github.com/Operatorrrrrrrr">mon profil GitHub</a>.</p></noscript>
+
+    <!-- Les compétences sont créées à partir de data/competences.js -->
+    <section class="competences" aria-labelledby="titre-competences">
+      <h2 id="titre-competences">Mes Compétences</h2>
+      <div class="grille-competences"></div>
+    </section>
   </main>
 
   <dialog id="project-modal" class="modal" aria-labelledby="modal-titre">
