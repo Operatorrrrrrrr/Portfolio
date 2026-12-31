@@ -7,12 +7,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mes projets | Victor Daucourt</title>
-  <meta name="description" content="Les projets de Victor Daucourt : virtualisation, réseau Cisco, base de données, Windows et Linux, chatbot Python et développement web.">
+  <meta name="description" content="Compétences et réalisations de Victor Daucourt : virtualisation, réseau Cisco, base de données, Windows et Linux, chatbot Python et développement web.">
   <link rel="canonical" href="https://operatorrrrrrrr.github.io/Portfolio/projets/projet.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Mes projets | Victor Daucourt">
-  <meta property="og:description" content="Les projets de Victor Daucourt : virtualisation, réseau Cisco, base de données, Windows et Linux, chatbot Python et développement web.">
+  <meta property="og:description" content="Compétences et réalisations de Victor Daucourt : virtualisation, réseau Cisco, base de données, Windows et Linux, chatbot Python et développement web.">
   <meta property="og:url" content="https://operatorrrrrrrr.github.io/Portfolio/projets/projet.html">
   <meta property="og:image" content="https://operatorrrrrrrr.github.io/Portfolio/images/apercu.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,42 +25,28 @@
   <link rel="preload" as="font" type="font/woff2" href="../polices/mulish-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/projets/base.css">
-  <link rel="stylesheet" href="../css/projets/cartes.css">
-  <link rel="stylesheet" href="../css/projets/fenetre.css">
-  <link rel="stylesheet" href="../css/projets/competences.css">
+  <link rel="stylesheet" href="../css/projets/entete.css">
+  <link rel="stylesheet" href="../css/projets/domaines.css">
   <script type="module" src="../js/projets.js"></script>
 </head>
 <body>
-  <div class="arriere-plan" aria-hidden="true"></div>
-  <canvas id="matrix-bg" aria-hidden="true"></canvas>
-
-  <nav class="nav-retour" aria-label="Navigation">
-    <a href="../index.html" class="btn-retour">← Retour </a>
+  <nav class="barre" aria-label="Navigation">
+    <a href="../index.html" class="retour">← Retour</a>
+    <!-- Un lien par domaine, créé à partir de data/realisations.js -->
+    <ul class="menu-domaines"></ul>
   </nav>
 
-  <main class="container">
-    <header class="header-projets">
+  <main>
+    <header class="entete">
+      <canvas id="pluie" aria-hidden="true"></canvas>
       <h1>Mes Réalisations</h1>
       <p>Je vous laisse découvrir mes travaux en réseaux et développement.</p>
     </header>
 
-    <!-- Les cartes sont créées à partir de data/projets.js -->
-    <section class="grille-projets" aria-label="Liste des projets"></section>
-    <noscript><p class="message-sans-js">Activez JavaScript pour afficher les projets et les compétences, ou consultez <a href="https://github.com/Operatorrrrrrrr">mon profil GitHub</a>.</p></noscript>
-
-    <!-- Les compétences sont créées à partir de data/competences.js -->
-    <section class="competences" aria-labelledby="titre-competences">
-      <h2 id="titre-competences">Mes Compétences</h2>
-      <div class="grille-competences"></div>
-    </section>
+    <!-- Les sections sont créées à partir de data/realisations.js -->
+    <div id="domaines"></div>
+    <noscript><p class="message-sans-js">Activez JavaScript pour afficher mes compétences et mes réalisations, ou consultez <a href="https://github.com/Operatorrrrrrrr">mon profil GitHub</a>.</p></noscript>
   </main>
-
-  <dialog id="project-modal" class="modal" aria-labelledby="modal-titre">
-    <div class="modal-content" tabindex="-1" autofocus>
-      <button type="button" class="close-modal" aria-label="Fermer">&times;</button>
-      <div id="modal-body"></div>
-    </div>
-  </dialog>
 
   <footer class="foot-infos">
     <p>&copy; 2026 Victor Daucourt. Tous droits réservés.</p>

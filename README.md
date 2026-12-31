@@ -23,8 +23,7 @@ Seul le dossier `site/` est publié.
 | --- | --- |
 | `site/index.html` | Accueil, à propos, carrousel, contact |
 | `site/projets/projet.html` | Page « Mes Réalisations » |
-| `site/data/projets.js` | **Tous les projets de cette page** |
-| `site/data/competences.js` | **Toutes les compétences de cette page** |
+| `site/data/realisations.js` | **Tout le contenu de cette page** : domaines, compétences, réalisations |
 | `site/css/commun.css` | Règles communes : focus, animations réduites, pied de page |
 | `site/css/accueil/`, `site/css/projets/` | Un fichier par partie de la page |
 | `site/js/accueil.js`, `site/js/projets.js` | Points d'entrée de chaque page |
@@ -33,10 +32,12 @@ Seul le dossier `site/` est publié.
 
 ## Modifications courantes
 
-**Ajouter une compétence.** Ouvrir `site/data/competences.js` et écrire son nom dans la liste du bon domaine.
+**Page « Mes Réalisations ».** Tout se passe dans `site/data/realisations.js` :
 
-**Ajouter un projet.** Ouvrir `site/data/projets.js`, copier un bloc `{ ... }` et changer les textes.
-Ranger l'image dans `site/images/` (1024 x 775, WebP). La carte et la fenêtre se créent seules.
+- ajouter une compétence : écrire son nom dans la bonne `liste` ;
+- ajouter une réalisation : copier un bloc `{ titre: ... }` dans `realisations`, changer les textes
+  et ranger l'image dans `site/images/` (1024 x 775, WebP ; le bas de l'image est coupé) ;
+- ajouter un domaine : copier un bloc `{ id: ... }` entier. La section et le lien du menu se créent seuls.
 
 **Changer une couleur.** Modifier les variables `:root` dans `css/accueil/base.css` ou `css/projets/base.css`.
 

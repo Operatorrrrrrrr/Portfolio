@@ -1,6 +1,17 @@
 # Journal des modifications
 
-## À venir (branche `defilement-et-competences`)
+## À venir (branche `page-realisations`)
+
+### Modifié
+- Page « Mes Réalisations » refaite : une section par domaine, avec ses compétences puis les réalisations
+  qui les montrent. Les textes se lisent directement, sans fenêtre à ouvrir.
+- Tout le contenu de la page est dans un seul fichier, `site/data/realisations.js`.
+- La pluie binaire passe derrière le titre et s'arrête seule après 4,5 secondes.
+
+### Retiré
+- Mentions « Samba » et « NLP ».
+
+## 31 décembre 2026
 
 ### Ajouté
 - Compétences du profil LinkedIn sur la page « Mes Réalisations », à modifier dans `site/data/competences.js`.
