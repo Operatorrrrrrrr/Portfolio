@@ -1,0 +1,107 @@
+/* Une section par domaine : compétences, puis réalisations */
+
+.domaine {
+    max-width: calc(var(--largeur) + 2 * var(--marge));
+    margin-inline: auto;
+    padding: clamp(3rem, 6vw, 5.5rem) var(--marge);
+}
+
+.domaine-entete {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 1.5rem 4rem;
+}
+
+.domaine h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/* Compétences */
+.competences { display: grid; gap: 1.5rem; align-content: center; }
+
+.origine { margin: 0 0 0.625rem; color: var(--texte-mute); font-size: 0.9375rem; }
+
+.liste-competences { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.liste-competences li {
+    padding: 0.3rem 0.9rem;
+    border-radius: 99px;
+    background: #10391f;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Réalisations : deux côte à côte, ou une seule en grand */
+.realisations {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.realisation {
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--surface);
+}
+
+.cadre { position: relative; overflow: hidden; }
+
+.realisation img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top;
+}
+
+.realisation-texte { padding: clamp(1.5rem, 3vw, 2.5rem); }
+
+.realisation h3 { margin: 0; font-size: 1.625rem; line-height: 1.2; text-wrap: balance; }
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 0.5rem;
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.realisation p { margin: 1rem 0 0; color: var(--texte-mute); }
+.realisation .resume { color: #fff; font-size: 1.1875rem; line-height: 1.45; }
+
+.liens { display: grid; gap: 0.25rem; margin-top: 1.25rem; }
+
+.liens a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.liens a::after { content: "\00a0›"; }
+.liens a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (min-width: 56.01rem) {
+    .realisation:only-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+    }
+
+    /* Un peu plus haute que son cadre, pour couper le bas comme dans les autres. */
+    .realisation:only-child img { position: absolute; height: 114%; aspect-ratio: auto; }
+    .realisation:only-child .realisation-texte { align-self: center; }
+}
+
+@media (max-width: 56rem) {
+    .domaine-entete, .realisations { grid-template-columns: 1fr; }
+}

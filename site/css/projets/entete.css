@@ -1,0 +1,92 @@
+/* Barre du haut et grand titre */
+
+.barre {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    height: var(--barre);
+    padding-inline: var(--marge);
+    background: rgba(0, 0, 0, 0.78);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+.barre a {
+    display: flex;
+    align-items: center;
+    height: var(--barre);
+    color: var(--texte-mute);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.barre a:hover { color: #fff; }
+.barre a:focus-visible { outline-offset: -6px !important; }
+.barre .retour { flex: none; color: #fff; font-weight: 600; }
+
+.menu-domaines {
+    display: flex;
+    gap: 1.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.menu-domaines li { flex: none; }
+
+.entete {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    min-height: min(68vh, 40rem);
+    padding: 4rem var(--marge);
+    text-align: center;
+}
+
+#pluie {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    /* Sombre au centre, derrière le texte, et fondu vers le bas */
+    -webkit-mask-image: radial-gradient(ellipse 60% 65% at 50% 50%, transparent 45%, #000 130%);
+    mask-image: radial-gradient(ellipse 60% 65% at 50% 50%, transparent 45%, #000 130%);
+}
+
+.entete::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 35%;
+    background: linear-gradient(transparent, var(--fond));
+}
+
+.entete h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+.entete p {
+    max-width: 34ch;
+    margin: 1.25rem auto 0;
+    color: var(--texte-mute);
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    line-height: 1.4;
+}
+
+@media (max-width: 45rem) {
+    .barre { gap: 1.25rem; padding-right: 0; }
+    .menu-domaines { gap: 1.25rem; padding-right: 1rem; }
+    .entete { min-height: 55vh; }
+}
