@@ -1,6 +1,11 @@
 # Journal des modifications
 
-## À venir (branche `nouveau-cv`)
+## À venir (branche `textes-plus-doux`)
+
+- Accueil : les textes apparaissent plus tôt au défilement, plus doucement, et restent affichés
+  tant qu'ils sont à l'écran.
+
+## 31 décembre 2026, nouveau CV
 
 - Nouveau CV, sans téléphone ni métadonnées.
 - À propos : « deuxième année » au lieu de « première année », comme sur le CV.
