@@ -1,6 +1,12 @@
 # Journal des modifications
 
-## À venir (branche `page-realisations`)
+## À venir (branche `nouveau-cv`)
+
+- Nouveau CV, sans téléphone ni métadonnées.
+- À propos : « deuxième année » au lieu de « première année », comme sur le CV.
+- « Mes Réalisations » : le menu n'est plus coupé dans une fenêtre d'environ 1 000 px.
+
+## 31 décembre 2026, page « Mes Réalisations »
 
 ### Modifié
 - Page « Mes Réalisations » refaite : une section par domaine, avec ses compétences puis les réalisations
@@ -11,7 +17,7 @@
 ### Retiré
 - Mentions « Samba » et « NLP ».
 
-## 31 décembre 2026
+## 31 décembre 2026, défilement et compétences
 
 ### Ajouté
 - Compétences du profil LinkedIn sur la page « Mes Réalisations », à modifier dans `site/data/competences.js`.
