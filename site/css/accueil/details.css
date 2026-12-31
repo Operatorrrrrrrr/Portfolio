@@ -74,7 +74,9 @@
     .detail-section { min-height: 70vh; }
 
     /* Forcer la visibilité des animations reveal dans les sections détail */
-    .detail-section:not(.hidden) .reveal {
+    .detail-section:not(.hidden) .reveal,
+    .detail-section:not(.hidden) .reveal p,
+    .detail-section:not(.hidden) .reveal h2 {
         opacity: 1 !important;
         transform: none !important;
         visibility: visible !important;

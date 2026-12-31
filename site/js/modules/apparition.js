@@ -10,18 +10,23 @@ function basculerSelonVisibilite(section, element, options) {
     return observateur;
 }
 
-// Textes : ils apparaissent dès que 15 % du bloc est à l'écran et ne s'effacent
-// qu'une fois sortis de l'écran. Deux seuils différents évitent le clignotement
-// quand on s'arrête à la limite. La douceur se règle dans css/accueil/sections.css.
+// Textes : ils apparaissent en glissant vers le haut, au centre de l'écran.
+// Réglage d'origine (200 px), à garder : c'est lui qui donne le rythme du défilement.
+// Seule exception, un écran très court (téléphone à l'horizontale) : 200 px en haut
+// et en bas le couvriraient presque et des textes ne s'afficheraient jamais.
 function initTextes() {
-    const observateur = new IntersectionObserver(entrees => {
-        entrees.forEach(({ target, isIntersecting, intersectionRatio }) => {
-            if (!isIntersecting) target.classList.remove('visible');
-            else if (intersectionRatio >= 0.15) target.classList.add('visible');
-        });
-    }, { threshold: [0, 0.15] });
+    const ecranTresCourt = window.matchMedia('(max-height: 500px), (max-height: 610px) and (orientation: landscape)');
+    let observateurs = [];
 
-    document.querySelectorAll('.reveal').forEach(bloc => observateur.observe(bloc));
+    function observer() {
+        const marge = ecranTresCourt.matches ? '-15%' : '-200px';
+        observateurs.forEach(observateur => observateur.disconnect());
+        observateurs = Array.from(document.querySelectorAll('.reveal'), bloc =>
+            basculerSelonVisibilite(bloc, bloc, { threshold: 0.2, rootMargin: `${marge} 0px ${marge} 0px` }));
+    }
+
+    ecranTresCourt.addEventListener('change', observer);
+    observer();
 }
 
 export function initApparitions() {

@@ -1,6 +1,11 @@
 # Journal des modifications
 
-## À venir (branche `textes-plus-doux`)
+## À venir (branche `defilement-origine`)
+
+- Accueil : les textes et les boutons apparaissent et s'effacent exactement comme sur le site d'origine.
+- Fonds de l'accueil en JPEG, comme à l'origine : ils se décodent plus vite que le WebP à cette taille.
+
+## 31 décembre 2026, essai d'apparition plus tôt et plus lente (annulé)
 
 - Accueil : les textes apparaissent plus tôt au défilement, plus doucement, et restent affichés
   tant qu'ils sont à l'écran.
