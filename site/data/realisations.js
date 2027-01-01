@@ -24,6 +24,11 @@ export const domaines = [
         competences: [
             { origine: "Réseaux, IPSSI", liste: ["Réseaux Cisco", "CCNA 1", "Cisco Packet Tracer", "VLAN"] },
             { origine: "Outils et protocoles", liste: ["SSH", "DNS", "Wireshark", "Metasploit"] },
+            {
+                origine: "Contrôle d'intégrité",
+                texte: "J'ai codé un outil de contrôle d'intégrité (FIM) en Bash, basé sur des empreintes SHA-256.",
+                liste: ["SHA-256", "Bash"],
+            },
             { origine: "Certifications", liste: ["Protection des données (CNIL)", "Bases de la cybersécurité (ANSSI)", "Introduction à la cybersécurité (Cisco)"] },
         ],
         realisations: [

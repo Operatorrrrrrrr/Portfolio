@@ -1,6 +1,10 @@
 # Journal des modifications
 
-## À venir (branche `fiche-orbya`)
+## À venir (branche `competence-sha256`)
+
+- Réseaux et sécurité : compétences SHA-256 et Bash, avec l'outil de contrôle d'intégrité.
+
+## 1er janvier 2027, fiche Roue de la Fortune
 
 - Nouvelle fiche « Roue de la Fortune », réalisée en stage chez Orbya Agency, avec son illustration.
 - Le site vitrine est présenté comme un projet personnel.
