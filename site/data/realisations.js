@@ -88,6 +88,15 @@ export const domaines = [
         ],
         realisations: [
             {
+                titre: "Roue de la Fortune",
+                resume: "Stage chez Orbya Agency : un mini-jeu marketing pour une enseigne.",
+                technologies: ["HTML", "CSS", "JavaScript"],
+                image: "projet-roue-fortune.webp",
+                imageAlt: "Illustration : roue de la fortune reliée à une enveloppe d'e-mail",
+                details: "Pendant mon stage, j'ai développé une roue de la fortune en HTML, CSS et JavaScript. J'ai aussi automatisé l'envoi des e-mails liés au jeu.",
+                liens: [],
+            },
+            {
                 titre: "Site Vitrine Professionnel",
                 resume: "Projet personnel : création d'une interface web moderne et responsive.",
                 technologies: ["Responsive", "Design"],
