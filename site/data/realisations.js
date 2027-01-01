@@ -89,7 +89,7 @@ export const domaines = [
         realisations: [
             {
                 titre: "Site Vitrine Professionnel",
-                resume: "Création d'une interface web moderne et responsive.",
+                resume: "Projet personnel : création d'une interface web moderne et responsive.",
                 technologies: ["Responsive", "Design"],
                 image: "projet-site-vitrine.webp",
                 imageAlt: "Illustration : le même site affiché sur un ordinateur et un téléphone",
