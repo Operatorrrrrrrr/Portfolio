@@ -1,6 +1,13 @@
 # Journal des modifications
 
-## À venir (branche `fondu-safari`)
+## À venir (branche `realisations-triees`)
+
+- Mes Réalisations : six domaines au lieu de cinq : réseaux et virtualisation d'abord, puis développement, et le reste. Le stage chez Orbya Agency est mentionné.
+- « Cryptographie » devient « Chiffrement de César », rangé dans Programmation. Le jeu Snake rejoint aussi cette section.
+- Compétences et certifications du CV ajoutées.
+- Secourisme : une fiche « Stage en caserne » avec son illustration.
+
+## 1er janvier 2027, fondu des textes dans Safari
 
 - Corrigé : dans Safari, les textes et les boutons restaient figés pendant le défilement puis surgissaient d'un coup.
 - Accueil : le fondu des textes dure 0,8 seconde.
