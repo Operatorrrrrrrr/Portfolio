@@ -19,6 +19,62 @@
  */
 export const domaines = [
     {
+        id: "reseaux",
+        titre: "Réseaux et sécurité",
+        competences: [
+            { origine: "Réseaux, IPSSI", liste: ["Réseaux Cisco", "CCNA 1", "Cisco Packet Tracer", "VLAN"] },
+            { origine: "Outils et protocoles", liste: ["SSH", "DNS", "Wireshark", "Metasploit"] },
+            { origine: "Certifications", liste: ["Protection des données (CNIL)", "Bases de la cybersécurité (ANSSI)", "Introduction à la cybersécurité (Cisco)"] },
+        ],
+        realisations: [
+            {
+                titre: "Simulation Réseau Cisco",
+                resume: "Configuration de protocoles (ARP, VLAN, Routage) sous Packet Tracer.",
+                technologies: ["CCNA", "Cisco"],
+                image: "projet-reseau-cisco.webp",
+                imageAlt: "Illustration : routeur Cisco relié à des commutateurs, des ordinateurs et des téléphones",
+                details: "J'ai conçu et simulé des architectures réseau sous Cisco Packet Tracer, en configurant des protocoles de couche 2 et 3 tels que VLAN, STP, RIP et OSPF. L'objectif était de reproduire des scénarios réels d'entreprise tout en assurant une segmentation efficace et une bonne tolérance aux pannes. Ces exercices m'ont permis de mieux comprendre le routage dynamique et la communication inter-réseaux.",
+                liens: [
+                    { texte: "Qu'est-ce qu'un réseau informatique ?", url: "https://fr.wikipedia.org/wiki/R%C3%A9seau_informatique" },
+                    { texte: "Qu'est-ce que Cisco Packet Tracer ?", url: "https://fr.wikipedia.org/wiki/Packet_Tracer" },
+                ],
+            },
+        ],
+    },
+    {
+        id: "systemes",
+        titre: "Systèmes et virtualisation",
+        competences: [
+            { origine: "Systèmes, IPSSI", liste: ["Windows Server", "Active Directory", "Services de déploiement Windows", "Linux", "Serveur Linux", "Red Hat"] },
+            { origine: "Virtualisation, IPSSI", liste: ["Virtualisation", "VMware", "VMware ESXi", "Proxmox"] },
+        ],
+        realisations: [
+            {
+                titre: "Virtualisation de Serveurs",
+                resume: "Mise en place d'environnements virtualisés pour optimiser les ressources matérielles.",
+                technologies: ["VMware", "Proxmox"],
+                image: "projet-virtualisation.webp",
+                imageAlt: "Illustration : serveurs virtuels empilés sur un serveur physique",
+                details: "J'ai mis en place plusieurs infrastructures virtuelles complètes avec des hyperviseurs comme VMware et Proxmox, incluant la création de serveurs Linux et Windows Server. J'ai configuré les réseaux virtuels, la gestion du stockage et des snapshots afin d'assurer la haute disponibilité et la continuité de service. Des tests sur différents clients légers ont permis de valider la robustesse et la performance de l'environnement.",
+                liens: [
+                    { texte: "Pourquoi virtualiser ?", url: "https://fr.wikipedia.org/wiki/Virtualisation" },
+                    { texte: "Qu'est-ce qu'un hyperviseur ?", url: "https://fr.wikipedia.org/wiki/Hyperviseur" },
+                ],
+            },
+            {
+                titre: "Interopérabilité Systèmes",
+                resume: "Communication entre environnements hétérogènes (Windows / Linux).",
+                technologies: ["Windows", "Linux", "Active Directory"],
+                image: "projet-interoperabilite.webp",
+                imageAlt: "Illustration : passerelle entre un système Windows et un système Linux",
+                details: "J'ai déployé un environnement mixte Windows/Linux avec mise en place d'Active Directory pour la gestion centralisée des utilisateurs. Ce projet m'a permis de comprendre les mécanismes d'authentification, de partage de ressources et d'interconnexion entre systèmes hétérogènes, tout en assurant une sécurité renforcée des échanges.",
+                liens: [
+                    { texte: "Qu'est-ce qu'un Active Directory ?", url: "https://fr.wikipedia.org/wiki/Active_Directory" },
+                ],
+            },
+        ],
+    },
+    {
         id: "web",
         titre: "Développement web",
         competences: [
@@ -95,62 +151,6 @@ export const domaines = [
                 liens: [
                     { texte: "Base de données relationnelle", url: "https://fr.wikipedia.org/wiki/Base_de_donn%C3%A9es_relationnelle" },
                     { texte: "Qu'est-ce que le langage SQL ?", url: "https://fr.wikipedia.org/wiki/SQL" },
-                ],
-            },
-        ],
-    },
-    {
-        id: "systemes",
-        titre: "Systèmes et virtualisation",
-        competences: [
-            { origine: "Systèmes, IPSSI", liste: ["Windows Server", "Active Directory", "Services de déploiement Windows", "Linux", "Serveur Linux", "Red Hat"] },
-            { origine: "Virtualisation, IPSSI", liste: ["Virtualisation", "VMware", "VMware ESXi", "Proxmox"] },
-        ],
-        realisations: [
-            {
-                titre: "Virtualisation de Serveurs",
-                resume: "Mise en place d'environnements virtualisés pour optimiser les ressources matérielles.",
-                technologies: ["VMware", "Proxmox"],
-                image: "projet-virtualisation.webp",
-                imageAlt: "Illustration : serveurs virtuels empilés sur un serveur physique",
-                details: "J'ai mis en place plusieurs infrastructures virtuelles complètes avec des hyperviseurs comme VMware et Proxmox, incluant la création de serveurs Linux et Windows Server. J'ai configuré les réseaux virtuels, la gestion du stockage et des snapshots afin d'assurer la haute disponibilité et la continuité de service. Des tests sur différents clients légers ont permis de valider la robustesse et la performance de l'environnement.",
-                liens: [
-                    { texte: "Pourquoi virtualiser ?", url: "https://fr.wikipedia.org/wiki/Virtualisation" },
-                    { texte: "Qu'est-ce qu'un hyperviseur ?", url: "https://fr.wikipedia.org/wiki/Hyperviseur" },
-                ],
-            },
-            {
-                titre: "Interopérabilité Systèmes",
-                resume: "Communication entre environnements hétérogènes (Windows / Linux).",
-                technologies: ["Windows", "Linux", "Active Directory"],
-                image: "projet-interoperabilite.webp",
-                imageAlt: "Illustration : passerelle entre un système Windows et un système Linux",
-                details: "J'ai déployé un environnement mixte Windows/Linux avec mise en place d'Active Directory pour la gestion centralisée des utilisateurs. Ce projet m'a permis de comprendre les mécanismes d'authentification, de partage de ressources et d'interconnexion entre systèmes hétérogènes, tout en assurant une sécurité renforcée des échanges.",
-                liens: [
-                    { texte: "Qu'est-ce qu'un Active Directory ?", url: "https://fr.wikipedia.org/wiki/Active_Directory" },
-                ],
-            },
-        ],
-    },
-    {
-        id: "reseaux",
-        titre: "Réseaux et sécurité",
-        competences: [
-            { origine: "Réseaux, IPSSI", liste: ["Réseaux Cisco", "CCNA 1", "Cisco Packet Tracer", "VLAN"] },
-            { origine: "Outils et protocoles", liste: ["SSH", "DNS", "Wireshark", "Metasploit"] },
-            { origine: "Certifications", liste: ["Protection des données (CNIL)", "Bases de la cybersécurité (ANSSI)", "Introduction à la cybersécurité (Cisco)"] },
-        ],
-        realisations: [
-            {
-                titre: "Simulation Réseau Cisco",
-                resume: "Configuration de protocoles (ARP, VLAN, Routage) sous Packet Tracer.",
-                technologies: ["CCNA", "Cisco"],
-                image: "projet-reseau-cisco.webp",
-                imageAlt: "Illustration : routeur Cisco relié à des commutateurs, des ordinateurs et des téléphones",
-                details: "J'ai conçu et simulé des architectures réseau sous Cisco Packet Tracer, en configurant des protocoles de couche 2 et 3 tels que VLAN, STP, RIP et OSPF. L'objectif était de reproduire des scénarios réels d'entreprise tout en assurant une segmentation efficace et une bonne tolérance aux pannes. Ces exercices m'ont permis de mieux comprendre le routage dynamique et la communication inter-réseaux.",
-                liens: [
-                    { texte: "Qu'est-ce qu'un réseau informatique ?", url: "https://fr.wikipedia.org/wiki/R%C3%A9seau_informatique" },
-                    { texte: "Qu'est-ce que Cisco Packet Tracer ?", url: "https://fr.wikipedia.org/wiki/Packet_Tracer" },
                 ],
             },
         ],

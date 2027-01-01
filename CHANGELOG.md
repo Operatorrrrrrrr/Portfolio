@@ -2,7 +2,7 @@
 
 ## À venir (branche `realisations-triees`)
 
-- Mes Réalisations : six domaines au lieu de cinq, dans l'ordre du CV (le développement web et le stage chez Orbya Agency d'abord).
+- Mes Réalisations : six domaines au lieu de cinq : réseaux et virtualisation d'abord, puis développement, et le reste. Le stage chez Orbya Agency est mentionné.
 - « Cryptographie » devient « Chiffrement de César », rangé dans Programmation. Le jeu Snake rejoint aussi cette section.
 - Compétences et certifications du CV ajoutées.
 - Secourisme : une fiche « Stage en caserne » avec son illustration.
