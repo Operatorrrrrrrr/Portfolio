@@ -1,6 +1,11 @@
 # Journal des modifications
 
-## À venir (branche `fondu-textes`)
+## À venir (branche `fondu-safari`)
+
+- Corrigé : dans Safari, les textes et les boutons restaient figés pendant le défilement puis surgissaient d'un coup.
+- Accueil : le fondu des textes dure 0,8 seconde.
+
+## 1er janvier 2027, clignotement des textes
 
 - Accueil : les textes apparaissent plus tôt, en fondu d'une seconde.
 - Corrigé : les textes clignotaient quand on ralentissait à certains endroits (défaut présent depuis l'origine).
