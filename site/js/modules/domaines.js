@@ -12,9 +12,10 @@ function creerListe(classe, noms) {
 
 function creerCompetences(groupes) {
     const bloc = creer('div', 'competences');
-    groupes.forEach(({ origine, liste }) => {
+    groupes.forEach(({ origine, texte, liste }) => {
         const groupe = creer('div', 'groupe-competences');
         if (origine) groupe.append(creer('p', 'origine', origine));
+        if (texte) groupe.append(creer('p', 'groupe-texte', texte));
         groupe.append(creerListe('liste-competences', liste));
         bloc.append(groupe);
     });
@@ -50,8 +51,8 @@ function creerRealisation(projet) {
         creerListe('technologies', projet.technologies),
         creer('p', 'resume', projet.resume),
         creer('p', '', projet.details),
-        creerLiens(projet.liens),
     );
+    if (projet.liens.length) texte.append(creerLiens(projet.liens));
     cadre.append(image);
     article.append(cadre, texte);
     return article;

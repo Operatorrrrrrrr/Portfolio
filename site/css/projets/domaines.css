@@ -26,6 +26,9 @@
 
 .origine { margin: 0 0 0.625rem; color: var(--texte-mute); font-size: 0.9375rem; }
 
+/* Une phrase sous l'origine : un stage, par exemple */
+.groupe-texte { margin: 0 0 0.875rem; }
+
 .liste-competences { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .liste-competences li {
@@ -95,6 +98,7 @@
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: 1.25fr 1fr;
+        min-height: 32rem; /* l'image reste entière même si le texte est court */
     }
 
     /* Un peu plus haute que son cadre, pour couper le bas comme dans les autres. */
