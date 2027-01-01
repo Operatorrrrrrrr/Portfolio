@@ -1,6 +1,11 @@
 # Journal des modifications
 
-## À venir (branche `realisations-triees`)
+## À venir (branche `fiche-orbya`)
+
+- Nouvelle fiche « Roue de la Fortune », réalisée en stage chez Orbya Agency, avec son illustration.
+- Le site vitrine est présenté comme un projet personnel.
+
+## 1er janvier 2027, réalisations triées
 
 - Mes Réalisations : six domaines au lieu de cinq : réseaux et virtualisation d'abord, puis développement, et le reste. Le stage chez Orbya Agency est mentionné.
 - « Cryptographie » devient « Chiffrement de César », rangé dans Programmation. Le jeu Snake rejoint aussi cette section.
