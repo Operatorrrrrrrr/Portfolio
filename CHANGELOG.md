@@ -1,6 +1,12 @@
 # Journal des modifications
 
-## À venir (branche `defilement-origine`)
+## À venir (branche `fondu-textes`)
+
+- Accueil : les textes apparaissent plus tôt, en fondu d'une seconde.
+- Corrigé : les textes clignotaient quand on ralentissait à certains endroits (défaut présent depuis l'origine).
+- Corrigé : avec l'option « réduire les animations » du système, les textes apparaissaient d'un coup.
+
+## 31 décembre 2026, retour au défilement d'origine
 
 - Accueil : les textes et les boutons apparaissent et s'effacent exactement comme sur le site d'origine.
 - Fonds de l'accueil en JPEG, comme à l'origine : ils se décodent plus vite que le WebP à cette taille.

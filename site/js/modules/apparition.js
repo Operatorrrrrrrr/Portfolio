@@ -10,23 +10,12 @@ function basculerSelonVisibilite(section, element, options) {
     return observateur;
 }
 
-// Textes : ils apparaissent en glissant vers le haut, au centre de l'écran.
-// Réglage d'origine (200 px), à garder : c'est lui qui donne le rythme du défilement.
-// Seule exception, un écran très court (téléphone à l'horizontale) : 200 px en haut
-// et en bas le couvriraient presque et des textes ne s'afficheraient jamais.
+// Textes : ils apparaissent dès que le bloc entre de 60 px dans l'écran.
+// Le mouvement est appliqué au contenu du bloc (voir css/accueil/sections.css), jamais
+// au bloc observé : sinon il se déplace, change d'état et le texte clignote.
 function initTextes() {
-    const ecranTresCourt = window.matchMedia('(max-height: 500px), (max-height: 610px) and (orientation: landscape)');
-    let observateurs = [];
-
-    function observer() {
-        const marge = ecranTresCourt.matches ? '-15%' : '-200px';
-        observateurs.forEach(observateur => observateur.disconnect());
-        observateurs = Array.from(document.querySelectorAll('.reveal'), bloc =>
-            basculerSelonVisibilite(bloc, bloc, { threshold: 0.2, rootMargin: `${marge} 0px ${marge} 0px` }));
-    }
-
-    ecranTresCourt.addEventListener('change', observer);
-    observer();
+    document.querySelectorAll('.reveal').forEach(bloc =>
+        basculerSelonVisibilite(bloc, bloc, { rootMargin: '-60px 0px -60px 0px' }));
 }
 
 export function initApparitions() {
